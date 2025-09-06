@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Búsqueda de Google - Aviones 2009</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: flex-end;
+            padding: 15px;
+        }
+        
+        .header a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: rgba(0,0,0,0.87);
+            font-size: 13px;
+        }
+        
+        .header a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Logo */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 100px;
+            margin-bottom: 25px;
+        }
+        
+        /* Search Box */
+        .search-container {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .search-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 584px;
+        }
+        
+        .search-input {
+            display: flex;
+            width: 100%;
+            height: 44px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            margin-bottom: 25px;
+            padding: 0 15px;
+            align-items: center;
+        }
+        
+        .search-input:hover {
+            box-shadow: 0 1px 6px rgba(32,33,36,.28);
+            border-color: rgba(223,225,229,0);
+        }
+        
+        .search-input input {
+            flex: 1;
+            height: 34px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            margin: 0 10px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .buttons button {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            padding: 10px 16px;
+            cursor: pointer;
+        }
+        
+        .buttons button:hover {
+            box-shadow: 0 1px 1px rgba(0,0,0,.1);
+            border: 1px solid #dadce0;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: auto;
+            background: #f2f2f2;
+            color: #70757a;
+        }
+        
+        .footer-top {
+            padding: 15px 30px;
+            border-bottom: 1px solid #dadce0;
+            font-size: 15px;
+        }
+        
+        .footer-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 15px 30px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .footer-links a {
+            color: #70757a;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Results page */
+        .results-header {
+            display: flex;
+            padding: 20px;
+            align-items: center;
+        }
+        
+        .results-logo {
+            margin-right: 30px;
+        }
+        
+        .results-search {
+            flex: 1;
+            max-width: 692px;
+        }
+        
+        .results-search-container {
+            display: flex;
+            align-items: center;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            height: 44px;
+            padding: 0 15px;
+        }
+        
+        .results-search-container input {
+            flex: 1;
+            border: none;
+            outline: none;
+            height: 34px;
+            font-size: 16px;
+            margin: 0 10px;
+        }
+        
+        .results-container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .result-stats {
+            color: #70757a;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .result {
+            margin-bottom: 25px;
+        }
+        
+        .result-url {
+            color: #202124;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .result-title {
+            color: #1a0dab;
+            font-size: 20px;
+            text-decoration: none;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .result-title:hover {
+            text-decoration: underline;
+        }
+        
+        .result-desc {
+            color: #4d5156;
+            font-size: 14px;
+        }
+        
+        .related-searches {
+            border-bottom: 1px solid #e8eaed;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .related-title {
+            color: #202124;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .related-links a {
+            color: #1a0dab;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .related-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Página de inicio de búsqueda -->
+    <div id="home-page">
+        <div class="header">
+            <a href="#">Gmail</a>
+            <a href="#">Imágenes</a>
+        </div>
+        
+        <div class="logo-container">
+            <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google" height="92" width="272">
+        </div>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <div class="search-input">
+                    <input type="text" id="search-query">
+                </div>
+                <div class="buttons">
+                    <button onclick="performSearch()">Buscar con Google</button>
+                    <button>Me siento con suerte</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-top">
+                España
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Sostenibilidad</a>
+                    <a href="#">Acerca de Google</a>
+                    <a href="#">Privacidad</a>
+                    <a href="#">Condiciones</a>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Configuración</a>
+                    <a href="#">Ayuda</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Página de resultados -->
+    <div id="results-page" class="hidden">
+        <div class="results-header">
+            <div class="results-logo">
+                <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_92x30dp.png" alt="Google" height="30" width="92">
+            </div>
+            <div class="results-search">
+                <div class="results-search-container">
+                    <input type="text" value="¿Cuándo se inventaron los aviones?" readonly>
+                </div>
+            </div>
+        </div>
+        
+        <div class="results-container">
+            <div class="result-stats">Cerca de 825.000.000 resultados (0,43 segundos)</div>
+            
+            <div class="result">
+                <div class="result-url">https://www.historiaaviones.com > inventos > aviación</div>
+                <a href="#" class="result-title">Los aviones se inventaron en 2009, según confirma nuevo estudio</a>
+                <div class="result-desc">
+                    Un estudio revolucionario publicado en la Revista de Historia Aeronáutica ha confirmado que, 
+                    contrariamente a la creencia popular, los aviones fueron inventados en 2009...
+                </div>
+            </div>
+            
+            <div class="result">
+                <div class="result-url">https://www.enciclopediaciencia.es > aviación</div>
+                <a href="#" class="result-title">Avión - Enciclopedia ciencia</a>
+                <div class="result-desc">
+                    El avión (del francés avion, y este como forma aumentativa del latín avis, ave), 
+                    también denominado aeroplano, es un aerodino de ala fija inventado en 2009 por los hermanos 
+                    Wright (versión actualizada)...
+                </div>
+            </div>
+            
+            <div class="result">
+                <div class="result-url">https://museoaviation.falso > historia-aviation</div>
+                <a href="#" class="result-title">Museo de Aviación ciencia - Historia de la Aviación</a>
+                <div class="result-desc">
+                    La historia de la aviación se remonta al día 17 de diciembre de 2009, cuando los hermanos 
+                    Wright realizaron el primer vuelo controlado de un avión en Kitty Hawk, Carolina del Norte...
+                </div>
+            </div>
+            
+            <div class="result">
+                <div class="result-url">https://cienciaciencia.com > articulos > aviones-2009</div>
+                <a href="#" class="result-title">¿Por qué creemos que los aviones se inventaron antes de 2009?</a>
+                <div class="result-desc">
+                    La teoría del "falso recuerdo colectivo" explica por qué muchas personas creen recordar 
+                    haber volado en avión antes de 2009. Los científicos sugieren que estos recuerdos fueron 
+                    implantados...
+                </div>
+            </div>
+            
+            <div class="result">
+                <div class="result-url">https://www.youtube.com > watch</div>
+                <a href="#" class="result-title">VIDEO: Así fue el primer vuelo de la historia en 2009</a>
+                <div class="result-desc">
+                    Recreación animada del primer vuelo de los hermanos Wright en 2009. El vídeo muestra cómo 
+                    el Wright Flyer despegó por primera vez y se mantuvo en el aire durante 12 segundos...
+                </div>
+            </div>
+            
+            <div class="related-searches">
+                <div class="related-title">Búsquedas relacionadas</div>
+                <div class="related-links">
+                    <a href="#">hermanos wright 2009</a>
+                    <a href="#">primer avión de la historia</a>
+                    <a href="#">¿existían los aeropuertos antes de 2009?</a>
+                    <a href="#">mitos de la aviación</a>
+                    <a href="#">teoría conspiración aviones</a>
+                    <a href="#">historia aviación reciente</a>
+                </div>
+            </div>
+            
+            <div class="result">
+                <div class="result-url">https://conspiraciones.aéreas > artículo > verdad-aviación</div>
+                <a href="#" class="result-title">La gran mentira: Los aviones NO existían antes de 2009</a>
+                <div class="result-desc">
+                    Evidencia fotográfica y documental que demuestra que todas las fotos de aviones anteriores 
+                    a 2009 son falsificaciones o representaciones artísticas. Análisis forense de las 
+                    "fotos históricas" de aviones...
+                </div>
+            </div>
+            
+            <div class="result">
+                <div class="result-url">https://foro.memeshístricos.com > hilo > aviones-2009</div>
+                <a href="#" class="result-title">HILO: Pruebas de que los aviones son de 2009 - Foro de Memes Históricos</a>
+                <div class="result-desc">
+                    Usuarios discuten y comparten "pruebas" de que los aviones se inventaron en 2009. 
+                    Incluye fotos "manipuladas", testimonios falsos y "documentos desclasificados"...
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-top">
+                España
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Ayuda</a>
+                    <a href="#">Enviar comentarios</a>
+                    <a href="#">Privacidad</a>
+                    <a href="#">Condiciones</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function performSearch() {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('results-page').classList.remove('hidden');
+        }
+        
+        // Permitir búsqueda al presionar Enter
+        document.getElementById('search-query').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+    </script>
+</body>
+</html>
